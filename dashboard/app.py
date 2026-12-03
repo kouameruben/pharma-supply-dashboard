@@ -255,7 +255,7 @@ with tab3:
             return ""
         
         st.dataframe(
-            display.style.applymap(color_risk, subset=["risk_level"]),
+            display.style.map(color_risk, subset=["risk_level"]),
             use_container_width=True, height=500
         )
         
