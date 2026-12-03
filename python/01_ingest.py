@@ -52,12 +52,39 @@ def generate_products():
                   "Salbutamol", "Cotrimoxazole", "Doxycycline", "Diclofenac", "Atenolol",
                   "Glibenclamide", "Chloroquine", "Quinine", "Erythromycine", "Mebendazole",
                   "Fer-Acide Folique"]
-    dosages = ["500mg", "250mg", "100mg", "200mg", "50mg", "1g", "20mg", "5mg"]
+    # Standard strengths per drug, so product names stay realistic
+    dosages = {
+        "Paracetamol": ["500mg", "1g"],
+        "Amoxicilline": ["250mg", "500mg"],
+        "Artemether-Lumefantrine": ["20mg/120mg", "80mg/480mg"],
+        "Metformine": ["500mg", "850mg"],
+        "Omeprazole": ["20mg"],
+        "Ibuprofene": ["200mg", "400mg"],
+        "Ciprofloxacine": ["250mg", "500mg"],
+        "Amlodipine": ["5mg", "10mg"],
+        "Losartan": ["50mg", "100mg"],
+        "Salbutamol": ["2mg", "4mg"],
+        "Cotrimoxazole": ["480mg", "960mg"],
+        "Doxycycline": ["100mg"],
+        "Diclofenac": ["50mg", "75mg"],
+        "Atenolol": ["50mg", "100mg"],
+        "Glibenclamide": ["5mg"],
+        "Chloroquine": ["100mg", "150mg"],
+        "Quinine": ["300mg"],
+        "Erythromycine": ["250mg", "500mg"],
+        "Mebendazole": ["100mg", "500mg"],
+        "Fer-Acide Folique": ["60mg/0.4mg"],
+    }
     
     for i in range(N_PRODUCTS):
+        drug = np.random.choice(drug_names)
+        # Draw among 8 values as before, so the random sequence (and every
+        # downstream figure) is unchanged; only the product label differs.
+        pick = np.random.choice(8)
+        strengths = dosages[drug]
         prods.append({
             "product_id": f"MED-{i+1:03d}",
-            "product_name": f"{np.random.choice(drug_names)} {np.random.choice(dosages)}",
+            "product_name": f"{drug} {strengths[pick % len(strengths)]}",
             "category": np.random.choice(cat_names, p=cat_probs),
             "unit_cost_fcfa": int(np.random.uniform(500, 15000)),
             "lead_time_days": np.random.randint(14, 91),
